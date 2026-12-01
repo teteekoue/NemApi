@@ -34,6 +34,7 @@ Cloudflare (utile pour les agents en nuage).
 - [Pages de l'interface](#pages-de-linterface)
 - [Dépannage](#dépannage)
 - [Développement](#développement)
+- [Autres variantes et projets liés](#autres-variantes-et-projets-liés)
 - [Licence](#licence)
 
 ---
@@ -381,6 +382,27 @@ deux harnais jsdom rejouent l'extension réelle sur un compositeur simulé.
 
 Pour contribuer : les conventions sont dans `AGENTS.md` §7 (code, commentaires, logs et
 identifiants en anglais ; documentation en français ; un correctif = un test).
+
+---
+
+## Autres variantes et projets liés
+
+NemApi est le projet principal pour le proxy FastAPI et l'extension Chromium qui pilotent les
+interfaces web de plusieurs fournisseurs. Il existe aussi deux projets Android indépendants,
+avec des approches et des capacités différentes :
+
+| Projet | Approche | À choisir si… |
+|---|---|---|
+| [NemApi](https://github.com/teteekoue/NemApi) | Proxy FastAPI + extension Chromium ; plusieurs interfaces web de fournisseurs | tu veux la version principale pour ordinateur et navigateur |
+| [NemApi-Apk-standalone](https://github.com/teteekoue/NemApi-Apk-standalone) | APK autonome avec WebView persistante, actuellement centrée sur DeepSeek | tu veux héberger l'API et la session WebView sur un téléphone |
+| [NemApiBridge](https://github.com/teteekoue/NemApiBridge) | APK Android qui pilote une application IA native via le service d'accessibilité | tu veux automatiser une application installée sur le téléphone |
+| [NEMESIS-AGENT](https://github.com/teteekoue/NEMESIS-AGENT) | Agent autonome (CLI, Web, Telegram), configurable avec NemApi ou un autre provider | tu cherches l'agent qui utilise le moteur, ses outils et sa mémoire |
+
+Les variantes Android sont des projets autonomes, pas des forks GitHub de ce dépôt ; leurs
+versions, fournisseurs et fonctions peuvent diverger. En particulier, une API compatible OpenAI
+ne garantit pas que toutes les fonctions du proxy principal (appels d'outils, multimodal ou
+intégrations d'agents) soient disponibles dans une APK. Consulte le README et les limites de
+chaque projet avant de choisir.
 
 ---
 
