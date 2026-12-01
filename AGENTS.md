@@ -667,10 +667,10 @@ de version cassait le build à chaque fois.
 
 ## 7. Conventions
 
-**Licence.** Le dépôt est **privé** et sous licence propriétaire (`LICENSE`,
-tous droits réservés) — pas MIT, pas d'open source. Conséquence directe sur le
-code : ne pas copier de bloc provenant d'un projet sous GPL/AGPL, et ne pas
-ajouter de dépendance dont la licence imposerait de publier ce code.
+**Licence.** Le dépôt est distribué sous licence MIT (`LICENSE`). Préserver les
+notices de copyright et les licences des dépendances, extensions et ressources
+tierces ; vérifier la compatibilité des licences avant d'ajouter ou de copier
+du code externe, en particulier du code sous copyleft fort (GPL/AGPL).
 
 - **Python** : annotations de type, `from __future__ import annotations`,
   docstrings en anglais, une fonction = une responsabilité.

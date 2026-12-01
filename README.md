@@ -408,6 +408,7 @@ chaque projet avant de choisir.
 
 ## Licence
 
-**Propriétaire, tous droits réservés.** Ce projet n'est pas libre : voir
-[`LICENSE`](LICENSE). Aucune copie, modification ou distribution n'est autorisée sans
-accord écrit du titulaire des droits.
+NemApi est distribué sous **licence MIT**. Tu peux l'utiliser, le modifier et le redistribuer
+dans les conditions précisées dans [`LICENSE`](LICENSE), notamment en conservant la notice de
+copyright et le texte de licence. Cette licence ne couvre pas les services, marques ou contenus
+des fournisseurs tiers, qui restent soumis à leurs propres conditions.
