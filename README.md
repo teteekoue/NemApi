@@ -5,7 +5,9 @@ NemApi expose `http://127.0.0.1:8090/v1/chat/completions` et sert les réponses 
 **interface web de fournisseur** (DeepSeek, Qwen, Claude, Gemini, ChatGPT, Kimi, Z.ai),
 pilotée par une extension Chromium. N'importe quel client OpenAI — Cline, Aider,
 Continue, Qwen Code, MonkeyCode, un `curl`, un script — peut donc utiliser ces sept
-fournisseurs sans clé API, sans carte bancaire, en passant par l'abonnement web.
+fournisseurs sans clé API fournisseur, en passant par un compte web connecté. Aucun coût API
+au token n'est facturé par NemApi ; les éventuels frais, quotas et conditions d'utilisation du
+compte web restent ceux du fournisseur.
 
 ```
 client OpenAI  ──►  NemApi (FastAPI, :8090)  ──►  extension Chromium  ──►  onglet du fournisseur
@@ -16,10 +18,10 @@ client OpenAI  ──►  NemApi (FastAPI, :8090)  ──►  extension Chromium
 Fonctionne en local, sur le réseau local, ou depuis l'extérieur via un tunnel
 Cloudflare (utile pour les agents en nuage).
 
----
-
 ## Sommaire
 
+- [NEMESIS et NemApi](#nemesis-et-nemapi-deux-projets-complémentaires)
+- [Structure du dépôt NemApi](#structure-du-dépôt-nemapi)
 - [Prérequis](#prérequis)
 - [Installation](#installation)
 - [Première requête](#première-requête)
@@ -33,6 +35,51 @@ Cloudflare (utile pour les agents en nuage).
 - [Dépannage](#dépannage)
 - [Développement](#développement)
 - [Licence](#licence)
+
+---
+
+## NEMESIS et NemApi, deux projets complémentaires
+
+[NEMESIS-AGENT](https://github.com/teteekoue/NEMESIS-AGENT) est l'agent autonome : il gère
+les conversations, les outils (fichiers, shell, etc.), la mémoire et ses interfaces CLI, Web
+et Telegram. **NemApi est le moteur de connexion aux modèles web** : il expose une API
+compatible OpenAI, puis fait saisir et lire les réponses dans les onglets du navigateur.
+
+```text
+NEMESIS-AGENT (agent, outils, mémoire)
+       │ API compatible OpenAI, X-NemApi-Agent: nemesis
+       ▼
+NemApi (proxy HTTP, files de jobs, intégration Nemesis)
+       │
+       ▼
+extension Chromium ──► onglet connecté au fournisseur
+```
+
+Cette architecture permet à NEMESIS d'utiliser les sessions web des fournisseurs sans
+configurer de clé ni d'abonnement API dédié. Il faut néanmoins un compte fournisseur connecté ;
+les éventuels abonnements web, quotas et conditions du fournisseur s'appliquent. L'intégration
+Nemesis active la discussion persistante et les appels d'outils natifs. Voir [Agents de code](#agents-de-code)
+pour la configuration et [le README NEMESIS](https://github.com/teteekoue/NEMESIS-AGENT#nemapi-moteur-de-modèles)
+pour la configuration côté agent.
+
+Les dépôts sont indépendants : NemApi peut aussi servir d'autres clients OpenAI compatibles,
+et NEMESIS peut être configuré avec un autre provider. Pour utiliser les deux ensemble, ce
+dépôt fournit le proxy et l'extension ; le dépôt NEMESIS fournit l'agent.
+
+## Structure du dépôt NemApi
+
+| Répertoire | Rôle |
+|---|---|
+| `proxy/nemapi/` | API FastAPI, intégrations d'agents, fournisseurs, sessions et outils |
+| `proxy/web/` | Interface d'administration locale |
+| `proxy/tests/` | Tests du proxy, de l'intégration Nemesis et de l'extension |
+| `extension/` | Extension Chromium et adaptateurs des interfaces fournisseurs |
+| `docs/` | Notes d'intégration et patch client NEMESIS |
+| `releases/` | Paquets d'extension prêts à charger |
+
+Le proxy, l'extension et les onglets connectés fonctionnent ensemble, mais NemApi reste un
+service séparé de NEMESIS. Le point d'entrée de configuration côté NEMESIS est
+[`providers/nemapi_v3.py`](https://github.com/teteekoue/NEMESIS-AGENT/blob/main/providers/nemapi_v3.py).
 
 ---
 
